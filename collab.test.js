@@ -3,7 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as Y from 'yjs'
 import { HocuspocusProvider } from '@hocuspocus/provider'
-import * as ops from '../src/collab/objects.js'
+import * as ops from './client/src/collab/objects.js'
 
 const BASE = process.env.TEST_URL || 'http://localhost:1234'
 const wait = (ms = 800) => new Promise((r) => setTimeout(r, ms))

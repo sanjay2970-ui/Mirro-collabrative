@@ -5,8 +5,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import net from 'node:net'
 import * as Y from 'yjs'
-import { openBoard } from '../src/collab/connection.js'
-import * as ops from '../src/collab/objects.js'
+import { openBoard } from './client/src/collab/connection.js'
+import * as ops from './client/src/collab/objects.js'
 
 const BASE = process.env.TEST_URL || 'http://localhost:1234'
 const FAST = { delay: 300, factor: 1.5, minDelay: 100, maxDelay: 1000, jitter: true }
