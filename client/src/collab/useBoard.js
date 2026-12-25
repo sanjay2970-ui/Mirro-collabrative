@@ -4,7 +4,10 @@ import { createUndoManager } from './objects.js'
 import { openBoard } from './connection.js'
 import { getUserId } from '../api.js'
 
-const URL = import.meta.env.VITE_WS_URL || 'ws://localhost:1234/collab'
+const socketProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
+const URL = import.meta.env.VITE_WS_URL || (import.meta.env.DEV
+  ? 'ws://localhost:1234/collab'
+  : `${socketProtocol}//${location.host}/collab`)
 const COLORS = ['#e11d48', '#2563eb', '#16a34a', '#d97706', '#7c3aed', '#0891b2', '#db2777', '#65a30d']
 const colorFor = (s) => COLORS[Math.abs([...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)) % COLORS.length]
 
